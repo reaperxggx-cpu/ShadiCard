@@ -134,4 +134,4 @@ $("#next").onclick=()=>go(at+1);$("#prev").onclick=()=>go(at-1);
 let x0=null,y0=0;stage.onpointerdown=e=>{x0=e.clientX;y0=e.clientY};
 stage.onpointerup=e=>{if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0,d=Math.abs(dx)>Math.abs(dy)?dx:dy;x0=null;if(Math.abs(d)>45)go(at+(d<0?1:-1))};
 onkeydown=e=>{if(e.key==="ArrowRight")go(at+1);if(e.key==="ArrowLeft")go(at-1)};
-</script></body></html>
+</script>\n<script src="/party.js"></script>\n</body></html>

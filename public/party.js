@@ -2,7 +2,15 @@
 (() => {
 const css = document.createElement("style");
 css.textContent = `
-#troupe{position:absolute;z-index:5;left:10px;width:370px;height:auto;bottom:82px;pointer-events:none;display:none;object-fit:contain}
+#troupe{position:absolute;z-index:5;left:10px;width:370px;height:auto;bottom:82px;pointer-events:none;display:none;object-fit:contain;transform-origin:50% 80%;animation:group-groove 1.5s ease-in-out infinite}
+@keyframes group-groove{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-4px) rotate(.6deg)}}
+#party-props{position:absolute;z-index:5;left:0;right:0;bottom:86px;height:125px;display:none;pointer-events:none;align-items:end;justify-content:space-evenly}
+.prop{width:68px;height:92px;overflow:visible;transform-origin:50% 85%;animation:prop-dance 1.15s ease-in-out infinite alternate;filter:drop-shadow(0 4px 3px #0004)}
+.prop:nth-child(2){animation-delay:-.4s;animation-duration:1.35s}.prop:nth-child(3){animation-delay:-.8s;animation-duration:1.05s}
+@keyframes prop-dance{0%{transform:translateY(0) rotate(-12deg) scale(.96)}45%{transform:translateY(-15px) rotate(9deg) scale(1.04)}100%{transform:translateY(0) rotate(14deg) scale(.96)}}
+.prop .accent{animation:prop-shine 1.15s ease-in-out infinite alternate;transform-origin:center}
+@keyframes prop-shine{to{opacity:.45}}
+@media(prefers-reduced-motion:reduce){#troupe,.prop,.prop .accent{animation:none}}
 .page .urdu{font-size:1.05em;line-height:2.1}
 .body{bottom:200px}.page:first-child .body{bottom:104px}.page.finale .body{top:70px;bottom:290px}
 #walk{position:absolute;z-index:5;left:0;right:0;bottom:80px;height:210px;pointer-events:none;opacity:0;transition:opacity .6s}
@@ -146,7 +154,7 @@ const music = (() => {
 // Transparent rendered dance: the page music remains the only audio source.
 const troupe = document.createElement("video");
 troupe.id = "troupe";
-troupe.src = "/img/dance.webm";
+troupe.src = "/img/dance-loop.webm";
 troupe.poster = "/img/dance-poster.png";
 troupe.muted = true;
 troupe.defaultMuted = true;
@@ -163,13 +171,26 @@ troupe.addEventListener("error", () => {
   troupe.replaceWith(fallback);
 });
 stage.append(troupe);
+// Decorative wedding props dance on information pages instead of repeating photos.
+const props = document.createElement("div");
+props.id = "party-props";
+props.setAttribute("aria-hidden", "true");
+const propArt = [
+`<g stroke="#e9b956" stroke-width="3" stroke-linejoin="round"><path d="M17 33L42 19L62 42L37 57Z" fill="#97152c"/><ellipse cx="18" cy="34" rx="12" ry="19" fill="#f9e5b6"/><ellipse cx="42" cy="20" rx="12" ry="19" fill="#fff2cf"/><path d="M8 25L30 49M14 17L36 41M26 14L48 38M34 10L56 34" fill="none"/><path d="M7 9L58 72" stroke="#fff1c4" stroke-width="5"/><path d="M11 12L55 68" stroke="#9e2034" stroke-width="2"/></g>`,
+`<g stroke="#e9b956" stroke-width="3"><path d="M20 18Q35 2 50 18L54 59H16Z" fill="#8d1630"/><path d="M20 22H50M15 55H55" fill="none"/><circle cx="35" cy="62" r="5" fill="#f9d37c"/><path class="accent" d="M7 29L0 22M63 29L70 22M35 0V-7" stroke="#f7d98a" stroke-linecap="round"/></g>`,
+`<g stroke="#e9b956" stroke-width="3" stroke-linejoin="round"><path d="M34 12C16 2 8 15 17 27C3 32 9 48 24 44C24 60 44 60 46 44C61 48 67 32 53 27C62 15 54 2 34 12Z" fill="#a21832"/><circle cx="35" cy="33" r="11" fill="#f6d27a"/><circle class="accent" cx="35" cy="33" r="5" fill="#fff5c6"/></g>`
+];
+props.innerHTML = propArt.map((art,i)=>`<svg class="prop" viewBox="-5 -10 80 90" style="animation-delay:-${i*.37}s">${art}</svg>`).join("");
+stage.append(props);
 
 let auto;
 function update() {
   clearTimeout(auto);
   const last = at === pages.length - 1;
   if (!last) auto = setTimeout(() => go(at + 1), at ? 8000 : 10000);
-  walk.style.opacity = at && !last ? 1 : 0;
+  // Keep the original photos for the finale; show playful props elsewhere.
+  walk.style.opacity = 0;
+  props.style.display = at > 0 && !last ? "flex" : "none";
   troupe.style.display = last ? "block" : "none";
   if (troupe instanceof HTMLVideoElement) {
     if (last) {
