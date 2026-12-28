@@ -2,6 +2,7 @@
 (() => {
 const css = document.createElement("style");
 css.textContent = `
+#troupe{position:absolute;z-index:5;left:10px;width:370px;bottom:82px;pointer-events:none;display:none}
 .page .urdu{font-size:1.05em;line-height:2.1}
 .body{bottom:200px}.page:first-child .body{bottom:104px}.page.finale .body{top:70px;bottom:290px}
 #walk{position:absolute;z-index:5;left:0;right:0;bottom:80px;height:210px;pointer-events:none;opacity:0;transition:opacity .6s}
@@ -142,21 +143,24 @@ const music = (() => {
   };
 })();
 
+const troupe = Object.assign(document.createElement("img"), { id: "troupe", src: "/img/dance.webp", alt: "Friends dancing" });
+stage.append(troupe);
+
 let auto;
 function update() {
   clearTimeout(auto);
   const last = at === pages.length - 1;
   if (!last) auto = setTimeout(() => go(at + 1), at ? 8000 : 10000);
-  walk.style.opacity = at ? 1 : 0;
-  music.play(at ? (last ? "dance" : "song") : "");
+  walk.style.opacity = at && !last ? 1 : 0;
+  troupe.style.display = last ? "block" : "none";
+  music.play(at ? "song" : "");
   if (!at) return;
+  if (last) return;
   // [x, height, stacking] for groom, then friends
-  const spots = last
-    ? [[195, 210, 3], [112, 172, 2], [278, 172, 2], [60, 150, 1], [330, 158, 1]]
-    : [[195, 112, 3], [139, 106, 2], [251, 106, 2], [86, 100, 1], [304, 104, 1]];
+  const spots = [[195, 112, 3], [139, 106, 2], [251, 106, 2], [86, 100, 1], [304, 104, 1]];
   people.forEach((p, i) => {
     const [x, h, z] = spots[i];
-    p.className = "p " + (last ? "gangnam" : "dance");
+    p.className = "p dance";
     p.style.left = x + "px";
     p.style.height = h + "px";
     p.style.zIndex = z;
