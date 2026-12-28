@@ -2,7 +2,7 @@
 (() => {
 const css = document.createElement("style");
 css.textContent = `
-#troupe{position:absolute;z-index:5;left:10px;width:370px;bottom:82px;pointer-events:none;display:none}
+#troupe{position:absolute;z-index:5;left:10px;width:370px;height:auto;bottom:82px;pointer-events:none;display:none;object-fit:contain}
 .page .urdu{font-size:1.05em;line-height:2.1}
 .body{bottom:200px}.page:first-child .body{bottom:104px}.page.finale .body{top:70px;bottom:290px}
 #walk{position:absolute;z-index:5;left:0;right:0;bottom:80px;height:210px;pointer-events:none;opacity:0;transition:opacity .6s}
@@ -143,7 +143,25 @@ const music = (() => {
   };
 })();
 
-const troupe = Object.assign(document.createElement("img"), { id: "troupe", src: "/img/dance.webp", alt: "Friends dancing" });
+// Transparent rendered dance: the page music remains the only audio source.
+const troupe = document.createElement("video");
+troupe.id = "troupe";
+troupe.src = "/img/dance.webm";
+troupe.poster = "/img/dance-poster.png";
+troupe.muted = true;
+troupe.defaultMuted = true;
+troupe.loop = true;
+troupe.playsInline = true;
+troupe.preload = "auto";
+troupe.setAttribute("aria-label", "Friends dancing at the wedding");
+troupe.addEventListener("error", () => {
+  if (troupe.tagName !== "VIDEO") return;
+  const fallback = Object.assign(document.createElement("img"), {
+    id: "troupe", src: "/img/dance-poster.png", alt: "Friends dancing"
+  });
+  fallback.style.display = troupe.style.display;
+  troupe.replaceWith(fallback);
+});
 stage.append(troupe);
 
 let auto;
@@ -153,6 +171,15 @@ function update() {
   if (!last) auto = setTimeout(() => go(at + 1), at ? 8000 : 10000);
   walk.style.opacity = at && !last ? 1 : 0;
   troupe.style.display = last ? "block" : "none";
+  if (troupe instanceof HTMLVideoElement) {
+    if (last) {
+      troupe.currentTime = 0;
+      troupe.play().catch(() => {});
+    } else {
+      troupe.pause();
+      if (troupe.readyState) troupe.currentTime = 0;
+    }
+  }
   music.play(at ? "song" : "");
   if (!at) return;
   if (last) return;
