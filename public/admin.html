@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Invitation admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:720px;padding:16px;background:#f7f5ee;color:#123d31;font:16px/1.5 Georgia,serif}
+input,textarea,select,button{font:inherit;width:100%;padding:10px;margin:4px 0;border:1px solid #b9ab80;border-radius:8px}
+button{background:#06382d;color:#f6efdc;cursor:pointer;width:auto;margin-right:4px}
+article{border-top:1px solid #b9ab80;padding:12px 0;overflow-wrap:anywhere}summary{font-size:20px;cursor:pointer;margin:16px 0}
+</style></head><body>
+<h1>Invitation admin</h1>
+<div id="login"><input id="pw" type="password" placeholder="Admin password"><button onclick="load()">Sign in</button></div>
+<div id="app" hidden>
+<p id="stats"></p>
+<details><summary>Card design and details</summary><div id="fields"></div><button onclick="saveCard()">Save card</button></details>
+<h2 id="formTitle">Add invitation</h2>
+<input class="n" placeholder="Invited name 1"><input class="n" placeholder="Name 2 (optional)"><input class="n" placeholder="Name 3 (optional)"><input class="n" placeholder="Name 4 (optional)">
+<label>People count<input id="count" type="number" min="1" value="1"></label>
+<input id="phone" placeholder="WhatsApp number, e.g. 923001234567 (optional)">
+<button onclick="saveGuest()">Save invitation</button>
+<h2>Invitations</h2><button onclick="load()">Refresh</button><div id="list"></div>
+</div>
+<script src="/defaults.js"></script>
+<script>
+const $=s=>document.querySelector(s),names=[...document.querySelectorAll(".n")];let editing="";
+const labels={ayah:"Two ayah lines",meaning:"Meaning",groom:"Groom name",bride:"Bride name",groomFather:"Groom’s father",brideFather:"Bride’s father",hosts:"Invited by (one per line)",date:"Date",timeline:"Timeline (time | event, one per line)",venue:"Venue",map:"Google Maps link",ending:"Ending line"};
+function el(tag,text,parent){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+async function api(body){
+  const r=await fetch("/api",{method:"POST",headers:{"x-admin":encodeURIComponent($("#pw").value)},body:JSON.stringify(body)});
+  const d=await r.json().catch(()=>({error:"Server not reachable"}));
+  if(!r.ok){alert(d.error);throw d}return d}
+function fields(c){$("#fields").textContent="";for(const k in labels){
+  const l=el("label",labels[k],$("#fields"));
+  const f=el(k==="theme"?"select":["ayah","meaning","hosts","timeline","ending"].includes(k)?"textarea":"input","",l);
+  if(k==="theme")["emerald","ivory","midnight"].forEach(t=>el("option",t,f));
+  if(f.tagName==="TEXTAREA")f.rows=4;f.id="f_"+k;f.value=c[k]}}
+async function load(){
+  const {guests,card}=await api({action:"list"});
+  $("#login").hidden=true;$("#app").hidden=false;
+  if(!$("#fields").children.length)fields({...DEFAULTS,...card});
+  $("#stats").textContent=`${guests.length} invitations, ${guests.reduce((a,g)=>a+g.count,0)} people, ${guests.filter(g=>g.opens).length} links visited, ${guests.filter(g=>g.doors).length} cards opened`;
+  $("#list").textContent="";
+  guests.forEach(g=>{
+    const a=el("article","",$("#list")),link=location.origin+"/i/"+g.code;
+    el("strong",g.names.join(", ")+` (${g.count})`,a);
+    el("div",g.opens?`${g.doors?"Opened the card":"Visited, card not opened"}. ${g.opens} visits, last ${new Date(g.lastOpen).toLocaleString()}`:"Not visited yet",a);
+    el("div",link,a);
+    const btn=(t,fn)=>el("button",t,a).onclick=fn;
+    btn("WhatsApp",()=>window.open(`https://wa.me/${g.phone||""}?text=`+encodeURIComponent(`Assalamu alaikum ${g.names[0]}, you are invited to our wedding:\n${link}`)));
+    btn("Copy link",()=>navigator.clipboard.writeText(link));
+    btn("Preview",()=>window.open(link+"?preview"));
+    btn("Edit",()=>{editing=g.code;names.forEach((n,i)=>n.value=g.names[i]||"");$("#count").value=g.count;$("#phone").value=g.phone;$("#formTitle").textContent="Edit invitation";$("#formTitle").scrollIntoView()});
+    btn("Delete",async()=>{if(confirm("Delete this invitation? Its link will stop working.")){await api({action:"remove",code:g.code});load()}});
+  })}
+async function saveCard(){const card={};for(const k in labels)card[k]=$("#f_"+k).value;await api({action:"saveCard",card});alert("Card saved")}
+async function saveGuest(){await api({action:"saveGuest",code:editing,names:names.map(n=>n.value),count:$("#count").value,phone:$("#phone").value});
+  editing="";names.forEach(n=>n.value="");$("#count").value=1;$("#phone").value="";$("#formTitle").textContent="Add invitation";load()}
+</script></body></html>
