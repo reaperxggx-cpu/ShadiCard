@@ -1,137 +1,90 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex"><title>Wedding invitation</title>
-<meta property="og:title" content="You are invited to our wedding">
-<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>You are invited</title><meta property="og:title" content="You are invited">
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cinzel:wght@700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--wine:#76101f;--line:#b4606c;--a:#f8ebe6;--b:#dcb4b0;--out:#3a0d14}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;background:var(--out);overscroll-behavior:none}
-#stage{position:fixed;left:50%;top:50%;width:390px;height:720px;overflow:hidden;touch-action:none;user-select:none;color:var(--wine);text-align:center;font:600 19px/1.45 "Cormorant Garamond",serif;background:radial-gradient(ellipse at 20% 15%,#fff8 0,transparent 35%),radial-gradient(ellipse at 85% 70%,#fff7 0,transparent 30%),radial-gradient(ellipse at 50% 45%,var(--a) 35%,var(--b))}
-.layer{position:absolute;inset:0}
-.frame{position:absolute;inset:0;pointer-events:none;z-index:6;fill:none;stroke:var(--line);stroke-width:1.6;stroke-linecap:round}
-.frame path{stroke-dasharray:1}
-h1{font:700 34px/1.15 Cinzel,serif;letter-spacing:1px;overflow-wrap:anywhere}
-.ar{font-family:Amiri,serif;direction:rtl;line-height:2}
-#cover{z-index:2}
-#head{position:absolute;top:34px;left:46px;right:46px}
-#head .ar{font-size:21px}#weds{font-size:15px;letter-spacing:4px}
-#art{position:absolute;left:45px;top:222px;width:300px;height:360px;overflow:visible}
-#foot{position:absolute;left:30px;right:30px;bottom:30px}
-#for{font-size:18px;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-button{font:700 14px Cinzel,serif;letter-spacing:1px;border:1px solid var(--wine);border-radius:99px;background:var(--wine);color:#fff3df;padding:12px 24px;cursor:pointer}
-button:disabled{opacity:.3}
-.page{visibility:hidden;background:radial-gradient(ellipse at 50% 40%,var(--a) 45%,var(--b))}
-.body{position:absolute;left:52px;right:52px;top:96px;bottom:104px;display:flex;align-items:center}
-.in{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:.7em;white-space:pre-line;overflow-wrap:anywhere}
-.orn{position:absolute;left:125px;width:140px;height:34px;top:52px;fill:var(--line)}
-.title{font:700 1.3em/1.3 Cinzel,serif}.big{font:700 1.7em/1.2 Cinzel,serif}
-.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:.4em;text-align:left;white-space:normal}.row span:last-child{text-align:right}
-.count{display:flex;gap:6px;white-space:normal;font-size:.8em}.count div{flex:1;border:1px solid var(--line);border-radius:40px 40px 8px 8px;padding:14px 0 6px;background:#fff6}.count b{display:block;font:700 26px Cinzel,serif}
-a{align-self:center;color:#fff3df;background:var(--wine);border-radius:99px;padding:8px 22px;text-decoration:none}
-nav{position:absolute;z-index:7;left:62px;right:62px;bottom:42px;display:flex;justify-content:space-between;align-items:center;visibility:hidden}
-nav button{padding:9px 16px;font-size:12px}#mute{background:transparent;color:var(--wine)}
-.petal{position:absolute;z-index:8;top:-20px;width:10px;height:14px;border-radius:80% 0 80% 0;background:#b92a43;pointer-events:none}
-[hidden]{display:none!important}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#07031a}
+#stage{position:fixed;left:50%;top:50%;width:390px;height:720px;overflow:hidden;background:linear-gradient(#07031a,#1d0b45 55%,#3a1656 70%,#12071f);font:600 19px/1.4 "Cormorant Garamond",serif;text-align:center}
+#stage>*{position:absolute}svg,canvas{display:block}canvas{inset:0;z-index:6;pointer-events:none}
+.bulb{animation:tw 1.6s ease-in-out infinite alternate}@keyframes tw{to{opacity:.3}}
+#couple{left:140px;top:560px;width:110px;transform-origin:50% 100%}
+.walk .body{animation:bob .42s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-3px) rotate(1.4deg)}}
+.walk .f1{animation:step .84s steps(2) infinite}.walk .f2{animation:step .84s -.42s steps(2) infinite}@keyframes step{50%{transform:translateY(-5px)}}
+#open{left:45px;top:300px;width:300px;height:118px;z-index:4;border:0;background:none;cursor:pointer;visibility:hidden}
+#heart,#words{position:absolute;left:0;right:0}#heart{top:0;font-size:42px;color:#ff2e55;text-shadow:0 0 16px #ff2e55;letter-spacing:6px}
+#words{top:56px;padding:13px 0;border-radius:99px;font:700 25px Cinzel,serif;color:#3b0714;background:linear-gradient(100deg,#d9a43a,#fff0b8,#d9a43a);box-shadow:0 0 28px #ffcf6b99}
+#letter{left:28px;right:28px;top:56px;height:608px;z-index:5;visibility:hidden;background:#fdf6e6;color:#43141c;border-radius:170px 170px 14px 14px;box-shadow:0 0 0 5px #fdf6e6,0 0 0 7px #c99a35,0 24px 50px #000a;padding:44px 22px 16px;overflow-y:auto}
+#letter h1{font:700 26px/1.2 Cinzel,serif;color:#7d1022;margin:6px 0}.ar{font-family:Amiri,serif;font-size:19px}
+#you{display:inline-block;margin:8px 0;padding:5px 14px;font:700 19px Cinzel,serif;background:linear-gradient(90deg,#ffe27a,#ffc933);border-radius:6px;rotate:-2deg}
+#letter p{white-space:pre-line;margin:5px 0}#info{font-size:17px;line-height:1.3}a{display:inline-block;background:#7d1022;color:#fff;border-radius:99px;padding:6px 18px;text-decoration:none}
+#hint{bottom:10px;left:0;right:0;z-index:7;color:#d9c8ff;font-size:15px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <div id="stage">
-<div id="pages"></div>
-<div id="cover" class="layer">
-<div id="head"><p class="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p><h1 id="groom"></h1><p id="weds">WEDS</p><h1 id="bride"></h1></div>
-<svg id="art" viewBox="0 0 300 360" aria-hidden="true">
-<defs><linearGradient id="g" x2="1"><stop stop-color="#8a5a10"/><stop offset=".4" stop-color="#ffe08a"/><stop offset=".7" stop-color="#d9a52f"/><stop offset="1" stop-color="#7d4f0c"/></linearGradient><linearGradient id="r" x2="1"><stop stop-color="#6d0716"/><stop offset=".45" stop-color="#c31d35"/><stop offset="1" stop-color="#7a0a1c"/></linearGradient><radialGradient id="s"><stop stop-color="#0006"/><stop offset="1" stop-color="#0000"/></radialGradient></defs>
-<ellipse cx="150" cy="340" rx="145" ry="20" fill="url(#s)"/>
-<g id="palace">
-<path d="M64 116C40 66 112 62 150 24C188 62 260 66 236 116Z" fill="url(#g)"/>
-<path d="M150 24C124 58 100 70 108 116M150 24C176 58 200 70 192 116M150 24V116" fill="none" stroke="#8a5a10" opacity=".6"/>
-<path d="M150 24V10" stroke="url(#g)" stroke-width="4"/><path d="M156 0A9 9 0 1 0 156 16A7 7 0 1 1 156 0Z" fill="#d9a52f"/>
-<path d="M54 116H246V132H54Z M62 132H238V146H62Z" fill="url(#g)"/>
-<path d="M18 112C8 88 34 86 40 70C46 86 72 88 62 112Z M238 112C228 88 254 86 260 70C266 86 292 88 282 112Z" fill="url(#g)"/>
-<path d="M18 112H62V124H18Z M238 112H282V124H238Z M24 124H56V322H24Z M244 124H276V322H244Z M14 322H66V340H14Z M234 322H286V340H234Z" fill="url(#g)"/>
-<path d="M33 140V306M47 140V306M253 140V306M267 140V306" stroke="#8a5a10"/>
-<path d="M62 322V190Q66 150 150 138Q234 150 238 190V322Z" fill="#fff6e4"/>
-</g>
-<g id="curtainL"><path d="M58 146H150Q92 164 84 220Q78 270 90 320H58Z" fill="url(#r)"/><path d="M58 228H86" stroke="#ffd56b" stroke-width="6"/></g>
-<g id="curtainR"><path d="M242 146H150Q208 164 216 220Q222 270 210 320H242Z" fill="url(#r)"/><path d="M242 228H214" stroke="#ffd56b" stroke-width="6"/></g>
-<g id="couple">
-<path d="M112 190C92 196 94 228 88 262L68 338Q112 352 156 338L134 248C134 218 134 192 112 190Z" fill="url(#r)"/>
-<path d="M112 196C100 224 100 270 84 306Q112 316 140 306C126 270 128 226 112 196Z" fill="#a90f28" stroke="#ffd56b" stroke-width="2"/>
-<path d="M72 330Q112 343 152 330" fill="none" stroke="#ffd56b" stroke-width="6" stroke-dasharray="2 4"/>
-<path d="M112 214v2M102 240v2M122 244v2M110 266v2M96 288v2M126 286v2M90 318v2M112 322v2M136 316v2" stroke="#ffd56b" stroke-width="4" stroke-linecap="round"/>
-<path d="M176 300H190V338H174Z M196 300H210L212 338H196Z" fill="#efe2c4"/><path d="M170 338H190V344H170Z M196 338H216V344H196Z" fill="#8a5a10"/>
-<path d="M168 224Q193 210 218 224L224 312Q193 322 164 312Z" fill="#f6ebd2" stroke="#c9a455"/>
-<circle cx="193" cy="204" r="13" fill="#b9825a"/><path d="M178 202C174 174 212 174 208 202Q193 194 178 202Z" fill="#f3e2bc" stroke="#b78a2e"/><path d="M193 182Q188 164 201 162Q196 170 197 182Z" fill="#b92a43"/><circle cx="193" cy="184" r="3" fill="#d9a52f"/>
-<path d="M208 222L220 228Q222 270 190 290L156 296L154 280Q196 270 208 222Z" fill="url(#r)" stroke="#ffd56b"/>
-</g></svg>
-<div id="foot"><p id="for">Loading your invitation…</p><button id="open" hidden>OPEN INVITATION</button></div>
+<svg id="scene" viewBox="0 0 390 720" width="390" height="720"></svg>
+<div id="couple" class="walk"><svg viewBox="0 0 110 130"><ellipse cx="55" cy="124" rx="52" ry="6" fill="#0007"/>
+<g class="body"><path class="f1" d="M24 98h8v25h-10z" fill="#efe4c8"/><path class="f2" d="M37 98h8l2 25H37z" fill="#efe4c8"/>
+<path d="M20 45Q34 38 48 45L53 105Q34 111 16 105Z" fill="#f3e8cc" stroke="#c99a35"/><circle cx="34" cy="30" r="11" fill="#a9142c"/><path d="M36 36q9 14 3 34l-7-3q5-13-2-28z" fill="#a9142c" stroke="#e2b552"/>
+<path d="M77 26C62 26 66 48 62 68L45 119Q77 133 108 119L92 68C88 48 92 26 77 26Z" fill="#b3132d" stroke="#f0c25c" stroke-width="2.5"/>
+<path d="M77 30Q73 80 62 121M80 36Q84 86 95 120M50 111Q77 123 104 111" fill="none" stroke="#f0c25c" stroke-dasharray="2 4" stroke-width="2"/><circle cx="55" cy="75" r="4" fill="#c68e68"/></g></svg></div>
+<button id="open" aria-label="Open invite"><span id="heart">♥ ♥ ♥</span><span id="words">OPEN INVITE</span></button>
+<div id="letter"><p class="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p><h1 id="name"></h1><div id="you">YOU ARE INVITED</div><div id="info"></div></div>
+<canvas width="390" height="720"></canvas>
+<p id="hint">Tap anywhere for sound</p>
 </div>
-<svg class="frame" viewBox="0 0 390 720" aria-hidden="true"></svg>
-<nav><button id="prev">BACK</button><button id="mute" hidden></button><button id="next">NEXT</button></nav>
-</div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="/defaults.js"></script>
 <script>
-const $=s=>document.querySelector(s), stage=$("#stage"), code=location.pathname.split("/")[2], preview=location.search.includes("preview");
+const $=s=>document.querySelector(s),stage=$("#stage"),code=location.pathname.split("/")[2]||"demo",preview=location.search.includes("preview");
+const fit=()=>stage.style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/390,innerHeight/720)})`;fit();addEventListener("resize",fit);
 const api=action=>code==="demo"?Promise.resolve({names:["Honoured Guest"],card:null}):fetch("/api",{method:"POST",body:JSON.stringify({action,code,preview})}).then(r=>{if(!r.ok)throw r;return r.json()});
-const scale=()=>stage.style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/390,innerHeight/720)})`;scale();addEventListener("resize",scale);
-function add(tag,text,parent,cls){const e=document.createElement(tag);e.textContent=text||"";if(cls)e.className=cls;parent.append(e);return e}
-const corner="M14 110V40Q14 14 40 14H110M22 96V44Q22 22 44 22H96M22 66C40 66 52 52 48 40C44 30 30 34 34 44C38 52 50 48 56 38C62 26 74 26 80 34C84 42 74 46 72 40M66 22C66 40 52 52 40 48M22 78C34 80 40 92 34 98C28 102 26 94 30 92M78 22C80 34 92 40 98 34C102 28 94 26 92 30";
-$(".frame").innerHTML=["","translate(390 0) scale(-1 1)","translate(0 720) scale(1 -1)","translate(390 720) scale(-1 -1)"].map(t=>`<path transform="${t}" pathLength="1" d="${corner}"/>`).join("")+'<path pathLength="1" d="M110 14H280M110 706H280M14 110V610M376 110V610"/>';
-const ORN='<svg class="orn" viewBox="0 0 140 34"><path d="M70 2C58 14 58 22 70 32C82 22 82 14 70 2ZM54 17Q36 4 6 17Q36 30 54 17ZM86 17Q104 4 134 17Q104 30 86 17Z"/></svg>';
-function page(...parts){const p=add("section","",$("#pages"),"layer page");p.innerHTML=ORN+'<div class="body"><div class="in"></div></div>';const box=p.querySelector(".in");parts.forEach(([t,x,c])=>add(t,x,box,c));return box}
-function fit(){document.querySelectorAll(".page .in").forEach(e=>{let s=21;e.style.fontSize=s+"px";while((e.offsetHeight>520||e.scrollWidth>e.clientWidth)&&s>11)e.style.fontSize=(s-=.5)+"px"});
-  ["#groom","#bride"].forEach(q=>{const h=$(q);let s=34;h.style.fontSize=s+"px";while(h.offsetHeight>44&&s>17)h.style.fontSize=(s-=1)+"px"})}
-let pages=[],at=0,busy=false,opened=false;
-const items=p=>p.querySelector(".in").children;
-function enter(p){gsap.fromTo(p.querySelector(".orn"),{opacity:0,scale:.3,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:.9,ease:"back.out(1.6)"});gsap.fromTo(items(p),{opacity:0,y:28},{opacity:1,y:0,duration:.9,stagger:.16,delay:.25,ease:"power3.out"})}
-function ui(){$("#prev").disabled=!at;$("#next").disabled=at===pages.length-1;pages.forEach((p,i)=>p.inert=i!==at)}
-function go(to){if(busy||!$("#cover").hidden||to<0||to>=pages.length||to===at)return;busy=true;const from=pages[at],next=pages[to];
-  gsap.set(from,{zIndex:1});gsap.set(next,{zIndex:3,autoAlpha:1});gsap.set(items(next),{opacity:0});
-  gsap.fromTo(next,{clipPath:"circle(0% at 50% 100%)"},{clipPath:"circle(130% at 50% 100%)",duration:1,ease:"power2.inOut",onComplete:()=>{gsap.set(from,{autoAlpha:0});busy=false}});
-  at=to;ui();gsap.delayedCall(.45,enter,[next])}
-api("invite").then(({names,card})=>{
-  const c={...DEFAULTS,...card};document.documentElement.dataset.theme=c.theme;
-  $("#groom").textContent=c.groom.toUpperCase();$("#bride").textContent=c.bride.toUpperCase();$("#for").textContent="Dear "+names.join(", ");
-  page(["p","بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ","ar"],["p",c.ayah,"ar title"],["p",c.meaning]);
-  page(["p","Assalamu alaikum"],["p",names.join("\n"),"title"],["p",c.hosts,"title"],["p","request the honour of your presence at our wedding celebration"]);
-  page(["p",c.groom,"big"],["p","son of "+c.groomFather],["p","&","big"],["p",c.bride,"big"],["p","daughter of "+c.brideFather]);
-  const d=page(["p","Save the date","title"],["p",c.date,"big"]),t=Date.parse(c.date.replace(/^\w+day,?\s*/,""));
-  if(t>Date.now()){const row=add("div","",d,"count"),cells=["days","hours","min","sec"].map(l=>{const x=add("div","",row),b=add("b","",x);x.append(l);return b});
-    const tick=()=>{let r=Math.max(0,(t-Date.now())/1000);[86400,3600,60,1].forEach((u,i)=>{cells[i].textContent=Math.floor(r/u);r%=u})};tick();setInterval(tick,1000)}
-  const e=page(["p","Programme","title"]);
-  c.timeline.split("\n").filter(Boolean).forEach(x=>{const [a,...b]=x.split("|"),r=add("div","",e,"row");add("span",a.trim(),r);add("span",b.join("|").trim(),r)});
-  const v=page(["p","Venue","title"],["p",c.venue]);
-  if(c.map.startsWith("https://"))add("a","Get directions",v).href=c.map;
-  add("p",c.ending,v);
-  pages=[...document.querySelectorAll(".page")];
-  document.fonts.ready.then(()=>{fit();intro()});
-}).catch(()=>$("#for").textContent="Could not load. Check the link or internet, then refresh.");
-function intro(){$("#open").hidden=false;
-  gsap.timeline({defaults:{ease:"power3.out"}})
-  .fromTo(".frame path",{strokeDashoffset:1},{strokeDashoffset:0,duration:2,ease:"power2.inOut"})
-  .from("#head>*",{opacity:0,y:24,stagger:.18,duration:.9},.4)
-  .from("#palace",{opacity:0,y:60,duration:1.2},.8)
-  .from("#curtainL",{x:-24,opacity:0,duration:1},1.3).from("#curtainR",{x:24,opacity:0,duration:1},1.3)
-  .from("#couple",{opacity:0,y:30,duration:1.1},1.7)
-  .from("#foot>*",{opacity:0,y:18,stagger:.15,duration:.7},2.1);
-  gsap.to("#open",{scale:1.06,duration:.9,yoyo:true,repeat:-1,ease:"sine.inOut"})}
-function petals(){for(let i=0;i<22;i++){const p=add("i","",stage,"petal");gsap.fromTo(p,{x:Math.random()*390,y:0,rotation:0},{x:"+="+(Math.random()*90-45),y:760,rotation:360+Math.random()*360,duration:3+Math.random()*3,delay:Math.random()*1.5,ease:"none",onComplete:()=>p.remove()})}}
-function sound(){const base="https://everyayah.com/data/",list=[base+"Alafasy_128kbps/030021.mp3",base+"translations/urdu_shamshad_ali_khan_46kbps/030021.mp3","/audio/song.mp3"],player=new Audio(list[0]),btn=$("#mute");let i=0;
-  const play=()=>player.play().then(()=>btn.textContent="PAUSE").catch(()=>btn.textContent="SOUND");
-  player.onended=player.onerror=()=>{if(++i<list.length){player.src=list[i];play()}else btn.style.visibility="hidden"};
-  btn.onclick=()=>player.paused?play():(player.pause(),btn.textContent="SOUND");btn.hidden=false;play()}
-$("#open").onclick=()=>{if(opened)return;opened=true;sound();petals();api("doors").catch(()=>{});
-  const first=pages[0];gsap.set(items(first),{opacity:0});
-  gsap.timeline()
-  .to("#foot,#head",{opacity:0,duration:.5})
-  .to("#curtainL",{x:-46,duration:1,ease:"power2.inOut"},.2).to("#curtainR",{x:46,duration:1,ease:"power2.inOut"},.2)
-  .to("#couple",{y:-18,scale:.86,transformOrigin:"50% 100%",duration:1.2,ease:"power1.inOut"},.6)
-  .to("#art",{scale:3.4,y:-40,transformOrigin:"50% 62%",duration:1.3,ease:"power3.in"},1.5)
-  .to("#cover",{opacity:0,duration:.6},2.3)
-  .set(first,{autoAlpha:1},2.3)
-  .add(()=>{$("#cover").hidden=true;$("nav").style.visibility="visible";ui();enter(first)},2.9)};
-$("#next").onclick=()=>go(at+1);$("#prev").onclick=()=>go(at-1);
-let x0=null,y0=0;stage.onpointerdown=e=>{x0=e.clientX;y0=e.clientY};
-stage.onpointerup=e=>{if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0,d=Math.abs(dx)>Math.abs(dy)?dx:dy;x0=null;if(Math.abs(d)>45)go(at+(d<0?1:-1))};
-onkeydown=e=>{if(e.key==="ArrowRight")go(at+1);if(e.key==="ArrowLeft")go(at-1)};
-</script>\n<script src="/party.js"></script>\n</body></html>
+const rnd=(a,b)=>a+Math.random()*(b-a);
+// scene: decorated houses, path and hanging lights
+let s="";const bulb=(x,y,c,r=2.2)=>s+=`<circle class="bulb" style="animation-delay:-${rnd(0,3)}s;filter:drop-shadow(0 0 4px ${c})" cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+for(let i=0;i<70;i++)bulb(rnd(0,390),rnd(0,330),"#fff",rnd(.4,1));
+s+='<path d="M0 500h390v220H0z" fill="#140a24"/><path d="M168 500h54l90 220H78z" fill="#4b1730"/>';
+[[-10,330,125,170],[275,345,125,155],[108,290,174,210]].forEach(([x,y,w,h],n)=>{
+  s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${["#2b1650","#27144a","#3b1f68"][n]}"/><path d="M${x-6} ${y}Q${x+w/2} ${y-(n<2?44:80)} ${x+w+6} ${y}Z" fill="#53307f"/>`;
+  for(let c=0;c<2;c++)for(let r=0;r<2;r++){const wx=x+(c?w-38:14),wy=y+26+r*52;s+=`<path d="M${wx} ${wy+32}v-20q12-18 24 0v20z" fill="#ffc861" style="filter:drop-shadow(0 0 7px #ffb13d)"/>`}
+  for(let i=0;i<=w;i+=11){bulb(x+i,y+4+Math.sin(i/w*9)*4,["#ffd36b","#ff5fa2","#8d6bff"][i%3]);if(!(i%22))for(let d=16;d<50;d+=13)bulb(x+i,y+d,"#ffdc8a",1.3)}});
+s+='<path d="M168 500v-62q27-44 54 0v62z" fill="#ffdd9a" style="filter:drop-shadow(0 0 18px #ffb13d)"/>';
+[[20,40],[95,65],[175,30],[255,75]].forEach(([y,sag],n)=>{s+=`<path d="M-5 ${y}Q195 ${y+sag*2} 395 ${y}" fill="none" stroke="#3b2a55"/>`;
+  for(let i=1;i<24;i++){const t=i/24,x=-5+400*t,h=y+4*sag*t*(1-t);bulb(x,h,"#8f5bff",2.6);if(i%3==n%3)for(let d=18;d<80;d+=19)bulb(x,h+d,"#a47bff",1.6)}});
+$("#scene").innerHTML=s;
+// sounds, made in the browser
+let ctx;
+function tone(f,to,dur,vol,delay=0,type="sine"){if(!ctx)return;const t=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+dur)}
+function noise(dur,from,to,vol,delay=0){if(!ctx)return;const t=ctx.currentTime+delay,b=ctx.createBuffer(1,ctx.sampleRate*dur,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const n=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();n.buffer=b;f.type="bandpass";f.frequency.setValueAtTime(from,t);f.frequency.exponentialRampToValueAtTime(to,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);n.connect(f).connect(g).connect(ctx.destination);n.start(t)}
+const unlock=()=>{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();ctx.resume();$("#hint").hidden=true};
+addEventListener("pointerdown",unlock);addEventListener("keydown",unlock);
+// couple walks up the path to the door
+const walk=$("#couple").animate([{transform:"translate(0,0) scale(1)"},{transform:"translate(-8px,-92px) scale(.82)",offset:.35},{transform:"translate(8px,-160px) scale(.68)",offset:.7},{transform:"translate(0,-188px) scale(.58)"}],{duration:6500,easing:"linear",fill:"forwards"});
+const steps=setInterval(()=>noise(.07,500,200,.12),420);
+walk.onfinish=()=>{clearInterval(steps);$("#couple").classList.remove("walk")};
+let data,ready=new Promise(r=>setTimeout(r,5200));
+Promise.all([api("invite"),ready]).then(([d])=>{data=d;$("#open").style.visibility="visible";
+  const o={duration:1100,easing:"cubic-bezier(.6,-.05,.2,1.45)",fill:"both"};
+  $("#heart").animate([{transform:"translate(380px,-420px) rotate(220deg) scale(2)"},{transform:"none"}],o);
+  $("#words").animate([{transform:"translateX(-440px) skewX(30deg)"},{transform:"none"}],o);
+  noise(1,200,3000,.35);tone(90,55,.3,.6,.9);tone(1400,900,.15,.2,.92,"triangle");
+  setTimeout(()=>$("#open").animate([{scale:1},{scale:1.07}],{duration:600,iterations:Infinity,direction:"alternate"}),1200);
+}).catch(()=>{$("#hint").hidden=false;$("#hint").textContent="This invitation could not load. Check the link or your internet."});
+// fireworks and party poppers
+const cv=$("canvas").getContext("2d"),colors=["#ff3b6b","#ffd23f","#4ee6c1","#a47bff","#fff","#ff8a2a"];let bits=[],running=false;
+function spray(x,y,n,angle,spread,speed,g,size){for(let i=0;i<n;i++){const a=angle+rnd(-spread,spread),v=rnd(speed*.35,speed);bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g,size,life:rnd(60,120),c:colors[i%6]})}
+  if(!running){running=true;requestAnimationFrame(draw)}}
+function draw(){cv.clearRect(0,0,390,720);bits=bits.filter(p=>p.life-->0);bits.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.97;p.vy*=.98;cv.globalAlpha=Math.min(1,p.life/30);cv.fillStyle=p.c;cv.fillRect(p.x,p.y,p.size,p.size*(p.g>.1?2:1))});if(bits.length)requestAnimationFrame(draw);else running=false}
+function firework(x,y,d){setTimeout(()=>{spray(x,y,90,0,Math.PI,7,.04,3);tone(120,40,.5,.7);noise(.7,2500,600,.3,.08)},d);tone(400,1600,.35,.08,Math.max(0,d/1000-.35))}
+function popper(){[[0,-1],[390,-2.14]].forEach(([x,a])=>spray(x,700,90,a,.45,19,.25,5));noise(.18,1500,400,.9);tone(300,80,.12,.6)}
+function add(tag,text){const e=document.createElement(tag);e.textContent=text;$("#info").append(e);return e}
+$("#open").onclick=()=>{unlock();api("doors").catch(()=>{});$("#open").hidden=true;
+  const c={...window.DEFAULTS,...data.card};
+  $("#name").textContent=data.names.join(" & ");
+  add("p",(c.hosts?c.hosts+"\n":"")+"request the honour of your presence at the wedding celebration of");add("h1",c.groom+" & "+c.bride);add("p","son of "+c.groomFather+"\ndaughter of "+c.brideFather);
+  add("p",c.date);add("p",c.timeline.replace(/\|/g,"—"));add("p",c.venue);if(c.map.startsWith("https://"))add("a","Get directions").href=c.map;add("p",c.ending);
+  popper();[[90,170,300],[300,130,750],[190,260,1200],[70,330,1800],[320,300,2300]].forEach(f=>firework(...f));
+  setTimeout(()=>{const l=$("#letter");l.style.visibility="visible";
+    l.animate([{transform:"translateY(-800px) rotate(-14deg)"},{transform:"translateY(26px) rotate(3deg)",offset:.7},{transform:"translateY(-10px) rotate(-1deg)",offset:.85},{transform:"none"}],{duration:1100,easing:"ease-in"});
+    noise(.8,3000,500,.2);tone(100,45,.3,.8,.75);[784,988,1175,1568].forEach((f,i)=>tone(f,f,.7,.12,.95+i*.12));
+    setTimeout(()=>{$("#you").animate([{scale:3,opacity:0},{scale:1,opacity:1}],{duration:450,easing:"cubic-bezier(.3,1.6,.5,1)",fill:"both"});popper()},1100);
+    $("#you").style.opacity=0;setTimeout(()=>$("#you").style.opacity=1,1100)},900)};
+</script></body></html>
